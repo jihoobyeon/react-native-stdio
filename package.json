@@ -1,6 +1,6 @@
 {
   "name": "react-native-stdio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "stdio module for React Native desktop(Windows/macOS)",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -67,9 +67,6 @@
     "react-native-macos": "*",
     "react-native-windows": "*"
   },
-  "workspaces": [
-    "example"
-  ],
   "packageManager": "yarn@4.18.1",
   "react-native-builder-bob": {
     "source": "src",
@@ -93,9 +90,6 @@
     "name": "StdioSpec",
     "type": "modules",
     "jsSrcsDir": "src",
-    "android": {
-      "javaPackageName": "com.stdio"
-    },
     "windows": {
       "namespace": "ReactNativeStdioCodegen",
       "outputDirectory": "windows/ReactNativeStdio/codegen",
@@ -105,9 +99,6 @@
   "create-react-native-library": {
     "type": "turbo-module",
     "languages": "kotlin-objc",
-    "tools": [
-      "lefthook"
-    ],
     "version": "0.64.0"
   },
   "react-native-windows": {

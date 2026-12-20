@@ -17,4 +17,4 @@ export interface Spec extends TurboModule {
 	readonly onError: CodegenTypes.EventEmitter<IdAndError>;
 }
 
-export default TurboModuleRegistry.getEnforcing<Spec>('Stdio');
+export default TurboModuleRegistry.getEnforcing<Spec>('RNStdio');

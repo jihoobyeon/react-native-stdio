@@ -1,6 +1,6 @@
 #import <StdioSpec/StdioSpec.h>
 #import <Foundation/Foundation.h>
 
-@interface Stdio : NativeStdioSpecBase <NativeStdioSpec>
+@interface RNStdio : NativeStdioSpecBase <NativeStdioSpec>
 
 @end

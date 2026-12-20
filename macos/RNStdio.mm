@@ -1,4 +1,4 @@
-#import "Stdio.h"
+#import "RNStdio.h"
 #import <AppKit/AppKit.h>
 #import <React/RCTBridgeModule.h>
 #import <signal.h>
@@ -16,7 +16,7 @@
 @implementation StdioProc
 @end
 
-@implementation Stdio { NSMutableDictionary<NSNumber *, StdioProc *> *_procs; }
+@implementation RNStdio { NSMutableDictionary<NSNumber *, StdioProc *> *_procs; }
 
 - (instancetype)init
 {
@@ -134,7 +134,7 @@
   dispatch_group_enter(group);
   dispatch_group_enter(group);
 
-  __weak Stdio *weakSelf = self;
+  __weak RNStdio *weakSelf = self;
 
   __block BOOL outDone = NO;
   p.outPipe.fileHandleForReading.readabilityHandler = ^(NSFileHandle *h) {
@@ -169,7 +169,7 @@
     // 시그널로 종료된 경우는 음수(-시그널 번호)로 보고해요
     if (t.terminationReason == NSTaskTerminationReasonUncaughtSignal) code = -code;
 
-    Stdio *strongSelf = weakSelf;
+    RNStdio *strongSelf = weakSelf;
     StdioProc *proc;
     if (strongSelf) {
       @synchronized(strongSelf) {

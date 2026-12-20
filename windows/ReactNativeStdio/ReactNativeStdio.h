@@ -3,14 +3,14 @@
 #include "pch.h"
 #include "resource.h"
 
-#if __has_include("codegen/NativeReactNativeStdioDataTypes.g.h")
-  #include "codegen/NativeReactNativeStdioDataTypes.g.h"
+#if __has_include("codegen/NativeStdioDataTypes.g.h")
+  #include "codegen/NativeStdioDataTypes.g.h"
 #endif
 // Note: The following lines use Mustache template syntax which will be processed during
 // project generation to produce standard C++ code. If existing codegen spec files are found,
 // use the actual filename; otherwise use conditional includes.
-#if __has_include("codegen/NativeReactNativeStdioSpec.g.h")
-  #include "codegen/NativeReactNativeStdioSpec.g.h"
+#if __has_include("codegen/NativeStdioSpec.g.h")
+  #include "codegen/NativeStdioSpec.g.h"
 #endif
 
 #include "NativeModules.h"
@@ -20,13 +20,13 @@ namespace winrt::ReactNativeStdio
 
 // See https://microsoft.github.io/react-native-windows/docs/native-platform for help writing native modules
 
-REACT_TURBO_MODULE(ReactNativeStdio)
+REACT_TURBO_MODULE(ReactNativeStdio, L"RNStdio")
 struct ReactNativeStdio
 {
   // Note: Mustache template syntax below will be processed during project generation
   // to produce standard C++ code based on detected codegen files.
-#if __has_include("codegen/NativeReactNativeStdioSpec.g.h")
-  using ModuleSpec = ReactNativeStdioCodegen::ReactNativeStdioSpec;
+#if __has_include("codegen/NativeStdioSpec.g.h")
+  using ModuleSpec = ReactNativeStdioCodegen::StdioSpec;
 #endif
 
   struct State;
