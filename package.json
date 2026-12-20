@@ -54,7 +54,6 @@
     "@types/react": "^19.1.4",
     "commitlint": "^21.2.4",
     "del-cli": "^8.0.1",
-    "lefthook": "^2.2.2",
     "react": "19.1.4",
     "react-native": "0.81.6",
     "react-native-builder-bob": "^0.44.1",
@@ -104,16 +103,6 @@
       "separateDataTypes": true
     }
   },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
-  },
-  "dependenciesMeta": {
-    "lefthook": {
-      "built": true
-    }
-  },
   "create-react-native-library": {
     "type": "turbo-module",
     "languages": "kotlin-objc",
@@ -128,8 +117,5 @@
       "namespace": "ReactNativeStdio",
       "template": "cpp-lib"
     }
-  },
-  "dependencies": {
-    "react-native-macos": "^0.81.0-0"
   }
 }
