@@ -1,6 +1,6 @@
 {
   "name": "react-native-stdio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "stdio module for React Native desktop(Windows/macOS)",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -15,21 +15,16 @@
   "files": [
     "src",
     "lib",
-    "android",
-    "ios",
+    "macos",
     "cpp",
     "*.podspec",
     "react-native.config.js",
-    "!ios/build",
-    "!android/build",
-    "!android/gradle",
-    "!android/gradlew",
-    "!android/gradlew.bat",
-    "!android/local.properties",
+    "!macos/build",
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
-    "!**/.*"
+    "!**/.*",
+    "windows"
   ],
   "scripts": {
     "example": "yarn workspace react-native-stdio-example",
@@ -38,15 +33,13 @@
     "typecheck": "tsc"
   },
   "keywords": [
-    "react-native",
-    "ios",
-    "android"
+    "react-native"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jihoobyeon/react-native-stdio.git"
   },
-  "author": "Jihoo Byeonhoo ByeonJi <jihoobyeon@gmail.com> (https://github.com/jihoobyeon)",
+  "author": "Jihoo Byeon <jihoobyeon@gmail.com> (https://github.com/jihoobyeon)",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/jihoobyeon/react-native-stdio/issues"
@@ -65,12 +58,16 @@
     "react": "19.1.4",
     "react-native": "0.81.6",
     "react-native-builder-bob": "^0.44.1",
+    "react-native-macos": "0.81.13",
+    "react-native-windows": "0.81.47",
     "turbo": "^2.11.10",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-macos": "*",
+    "react-native-windows": "*"
   },
   "workspaces": [
     "example"
@@ -100,6 +97,11 @@
     "jsSrcsDir": "src",
     "android": {
       "javaPackageName": "com.stdio"
+    },
+    "windows": {
+      "namespace": "ReactNativeStdioCodegen",
+      "outputDirectory": "windows/ReactNativeStdio/codegen",
+      "separateDataTypes": true
     }
   },
   "commitlint": {
@@ -119,5 +121,15 @@
       "lefthook"
     ],
     "version": "0.64.0"
+  },
+  "react-native-windows": {
+    "init-windows": {
+      "name": "ReactNativeStdio",
+      "namespace": "ReactNativeStdio",
+      "template": "cpp-lib"
+    }
+  },
+  "dependencies": {
+    "react-native-macos": "^0.81.0-0"
   }
 }
